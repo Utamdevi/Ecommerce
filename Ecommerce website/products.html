@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | StyleHub</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="logoooo.png" style="width: 90px; height: 70px; gap: 30" />
+          DIGITRA TECH
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="products.html">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#categories">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#deals">Hot Deals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <a
+              href="cart.html"
+              class="btn btn-outline-light position-relative me-3"
+            >
+              <i class="fas fa-shopping-cart"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge cart-count"
+                style="display: none"
+                >0</span
+              >
+            </a>
+
+            <a
+              href="#"
+              class="btn btn-light"
+              data-bs-toggle="modal"
+              data-bs-target="#loginModal"
+            >
+              <i class="fas fa-user"></i> Account
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Login / Register</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Same as index.html -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar Filters -->
+          <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title mb-4">Filters</h5>
+
+                <!-- Category Filter -->
+                <div class="mb-4">
+                  <h6 class="mb-3">Category</h6>
+                  <select class="form-select" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Men's Fashion">Men's Fashion</option>
+                    <option value="Women's Fashion">Women's Fashion</option>
+                    <option value="Footwear">Footwear</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Electronics">Electronics</option>
+                  </select>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="mb-4">
+                  <h6 class="mb-3">Price Range (PKR)</h6>
+                  <div class="row g-2 mb-2">
+                    <div class="col">
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="minPrice"
+                        placeholder="Min"
+                        min="0"
+                        value="0"
+                      />
+                    </div>
+                    <div class="col-auto align-self-center">-</div>
+                    <div class="col">
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="maxPrice"
+                        placeholder="Max"
+                        min="0"
+                        value="50000"
+                      />
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    class="form-range"
+                    min="0"
+                    max="50000"
+                    value="50000"
+                    id="priceRange"
+                  />
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="mb-4">
+                  <h6 class="mb-3">Minimum Rating</h6>
+                  <select class="form-select" id="ratingFilter">
+                    <option value="0">Any Rating</option>
+                    <option value="4">4 Stars & Above</option>
+                    <option value="4.5">4.5 Stars & Above</option>
+                    <option value="5">5 Stars Only</option>
+                  </select>
+                </div>
+
+                <button
+                  class="btn btn-outline-primary w-100"
+                  onclick="resetFilters()"
+                >
+                  <i class="fas fa-redo me-2"></i> Reset Filters
+                </button>
+              </div>
+            </div>
+
+            <!-- Special Offers -->
+            <div class="card border-0 bg-primary text-white mt-4">
+              <div class="card-body text-center">
+                <h5 class="card-title">Special Offer!</h5>
+                <p class="card-text">Get 20% off on your first order</p>
+                <p class="display-6 mb-0">STYLE20</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="col-lg-9">
+            <!-- Search and Sort -->
+            <div
+              class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4"
+            >
+              <div class="mb-3 mb-md-0">
+                <h1 class="mb-0">All Products</h1>
+                <p class="text-muted mb-0">
+                  Showing <span id="productCount">8</span> products
+                </p>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row gap-3">
+                <div class="input-group" style="width: 250px">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Search products..."
+                    id="searchInput"
+                  />
+                  <button
+                    class="btn btn-outline-primary"
+                    type="button"
+                    id="searchButton"
+                  >
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+
+                <select
+                  class="form-select"
+                  style="width: 200px"
+                  id="sortFilter"
+                >
+                  <option value="default">Sort by: Default</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="name">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="productsContainer">
+              <!-- Products loaded by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation" class="mt-5">
+              <ul class="pagination justify-content-center" id="pagination">
+                <li class="page-item disabled">
+                  <a class="page-link" href="#">Previous</a>
+                </li>
+                <li class="page-item active">
+                  <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Next</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h3 class="h4 mb-3">DIGITRA TECH</h3>
+            <p class="mb-3">
+              Your destination for premium fashion and accessories.
+            </p>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h4 class="h5 mb-3">Quick Links</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="index.html" class="text-white-50 text-decoration-none"
+                  >Home</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="products.html"
+                  class="text-white-50 text-decoration-none"
+                  >Products</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="cart.html" class="text-white-50 text-decoration-none"
+                  >Cart</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="contact.html"
+                  class="text-white-50 text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h4 class="h5 mb-3">Customer Service</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#" class="text-white-50 text-decoration-none">FAQ</a>
+              </li>
+              <li class="mb-2">
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Shipping Policy</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Returns & Exchanges</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h4 class="h5 mb-3">Contact Info</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Fashion Street,
+                Karachi
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i> +92 3713113107
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i> tdigital@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2026 DIGITRA. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+      <button class="theme-btn" id="themeBtn">
+        <i class="fas fa-palette"></i>
+      </button>
+      <div
+        class="d-none flex-column gap-2 p-3 bg-white rounded shadow-sm mt-2"
+        id="themeOptions"
+        style="position: absolute; bottom: 60px; right: 0"
+      >
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+          "
+          onclick="changeTheme('default')"
+        >
+          Default
+        </button>
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+          "
+          onclick="changeTheme('red')"
+        >
+          Red
+        </button>
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+          "
+          onclick="changeTheme('green')"
+        >
+          Green
+        </button>
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #f46b45 0%, #eea849 100%);
+            color: white;
+          "
+          onclick="changeTheme('orange')"
+        >
+          Orange
+        </button>
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+            color: white;
+          "
+          onclick="changeTheme('purple')"
+        >
+          Purple
+        </button>
+        <button
+          class="btn btn-sm"
+          style="
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+            color: white;
+          "
+          onclick="changeTheme('dark')"
+        >
+          Dark
+        </button>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+
+    <script>
+      // Products page functionality
+      let filteredProducts = [];
+
+      function filterProducts() {
+        const category = document.getElementById("categoryFilter").value;
+        const minPrice =
+          parseInt(document.getElementById("minPrice").value) || 0;
+        const maxPrice =
+          parseInt(document.getElementById("maxPrice").value) || 50000;
+        const minRating =
+          parseFloat(document.getElementById("ratingFilter").value) || 0;
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const sortBy = document.getElementById("sortFilter").value;
+
+        filteredProducts = products.filter((product) => {
+          const matchesCategory =
+            category === "all" || product.category === category;
+          const matchesPrice =
+            product.price >= minPrice && product.price <= maxPrice;
+          const matchesRating = product.rating >= minRating;
+          const matchesSearch =
+            searchTerm === "" ||
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm) ||
+            product.category.toLowerCase().includes(searchTerm);
+
+          return (
+            matchesCategory && matchesPrice && matchesRating && matchesSearch
+          );
+        });
+
+        // Sort products
+        switch (sortBy) {
+          case "price-low":
+            filteredProducts.sort((a, b) => a.price - b.price);
+            break;
+          case "price-high":
+            filteredProducts.sort((a, b) => b.price - a.price);
+            break;
+          case "rating":
+            filteredProducts.sort((a, b) => b.rating - a.rating);
+            break;
+          case "name":
+            filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        }
+
+        renderFilteredProducts();
+      }
+
+      function renderFilteredProducts() {
+        const container = document.getElementById("productsContainer");
+        const productCount = document.getElementById("productCount");
+
+        if (filteredProducts.length === 0) {
+          container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h4>No products found</h4>
+                        <p class="text-muted">Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+          productCount.textContent = "0";
+          return;
+        }
+
+        container.innerHTML = filteredProducts
+          .map(
+            (product) => `
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="${product.image}" class="product-img" alt="${product.name}">
+                        ${
+                          product.oldPrice
+                            ? `
+                            <span class="badge-discount">
+                                Save ${Math.round((1 - product.price / product.oldPrice) * 100)}%
+                            </span>
+                        `
+                            : ""
+                        }
+                        ${product.stock < 10 ? '<span class="badge-new">Low Stock</span>' : ""}
+                    </div>
+                    <div class="product-body">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="product-price">
+                                <span class="current-price price-pkr">${formatPricePKR(product.price)}</span>
+                                ${
+                                  product.oldPrice
+                                    ? `
+                                    <span class="old-price price-pkr">${formatPricePKR(product.oldPrice)}</span>
+                                `
+                                    : ""
+                                }
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i> ${product.rating}
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus me-2"></i> Add to Cart
+                            </button>
+                            <a href="product-detail.html?id=${product.id}" class="btn btn-outline-primary btn-view" 
+                               data-bs-toggle="tooltip" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+
+        productCount.textContent = filteredProducts.length;
+      }
+
+      function resetFilters() {
+        document.getElementById("categoryFilter").value = "all";
+        document.getElementById("minPrice").value = "0";
+        document.getElementById("maxPrice").value = "50000";
+        document.getElementById("priceRange").value = "50000";
+        document.getElementById("ratingFilter").value = "0";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sortFilter").value = "default";
+        filterProducts();
+      }
+
+      // Initialize products page
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initial render
+        filteredProducts = [...products];
+        renderFilteredProducts();
+
+        // Initialize filters
+        document
+          .getElementById("categoryFilter")
+          .addEventListener("change", filterProducts);
+        document
+          .getElementById("minPrice")
+          .addEventListener("input", filterProducts);
+        document
+          .getElementById("maxPrice")
+          .addEventListener("input", filterProducts);
+        document
+          .getElementById("priceRange")
+          .addEventListener("input", function () {
+            document.getElementById("maxPrice").value = this.value;
+            filterProducts();
+          });
+        document
+          .getElementById("ratingFilter")
+          .addEventListener("change", filterProducts);
+        document
+          .getElementById("searchInput")
+          .addEventListener("input", filterProducts);
+        document
+          .getElementById("searchButton")
+          .addEventListener("click", filterProducts);
+        document
+          .getElementById("sortFilter")
+          .addEventListener("change", filterProducts);
+
+        // Initialize newsletter form
+        const newsletterForm = document.getElementById("newsletterForm");
+        if (newsletterForm) {
+          newsletterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            showNotification("Thank you for subscribing!", "success");
+            this.reset();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
